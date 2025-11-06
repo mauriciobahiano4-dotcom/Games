@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment - GameStore</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at center, #0a0a0a, #000);
+      color: white;
+      text-align: center;
+      padding: 40px;
+    }
+    form {
+      background: #111;
+      padding: 30px;
+      border-radius: 15px;
+      width: 400px;
+      margin: auto;
+      box-shadow: 0 0 15px #00bcd4;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 8px;
+      border: none;
+      border-radius: 8px;
+    }
+    button {
+      background: #00bcd4;
+      color: white;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #0097a7;
+    }
+    #confirmation {
+      display: none;
+      margin-top: 25px;
+      background: #0d3b3b;
+      padding: 25px;
+      border-radius: 10px;
+    }
+    footer {
+      margin-top: 40px;
+      color: #888;
+    }
+
+  </style>
+</head>
+<body>
+  <h1>Formulario de pago</h1>
+
+  <form id="paymentForm">
+    <input type="text" id="gameName" placeholder="Nombre del juego:" required><br>
+    <input type="text" id="cardNumber" placeholder="Tarjeta credito/debito:" required><br>
+    <input type="text" id="zipCode" placeholder="codigo postal:" required><br>
+    <input type="email" id="email" placeholder="Correo electronico (Gmail):" required><br>
+    <button type="submit">Confirmar</button>
+  </form>
+
+  <div id="confirmation">
+    <h2>✅ ¡Gracias por tu compra!</h2>
+    <p>Su pedido se ha procesado correctamente</p>
+    <button onclick="window.location.href='tienda.html'">🛒 Seguir comprando</button>
+    <button onclick="window.location.href='index.html'">🚪 Salir</button>
+  </div>
+
+  <footer>© 2025 GameStore - All rights reserved</footer>
+
+  <script>
+    // Evitar recargar la página al enviar el formulario
+    document.getElementById("paymentForm").addEventListener("submit", function(event) {
+      event.preventDefault(); // Evita el reinicio de la página
+      this.style.display = "none"; // Oculta el formulario
+      document.getElementById("confirmation").style.display = "block"; // Muestra el mensaje
+    });
+
+    // Si venís desde la tienda con ?game=nombreJuego
+    const urlParams = new URLSearchParams(window.location.search);
+    function buygame(id){
+      const game = games.find(g => g.id === id);
+      const params = new URL.searchParams();
+      params.set('game',game.title);
+      window.location.href='checkout.html?'+params.toString();
+    }
+  </script>
+
+
+  <!-- 🎶 Música de fondo -->
+  <audio id="bg-music" loop>
+    <source src="musica de pago.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio HTML5.
+  </audio>
+
+  <button id="music-btn" style="
+    background:#00bcd4;
+    border:none;
+    color:white;
+    padding:8px 15px;
+    border-radius:8px;
+    cursor:pointer;
+    position:fixed;
+    top:15px;
+    right:15px;
+    z-index:1000;
+    font-weight:bold;
+  ">
+  🔇 Música: OFF
+  </button>
+
+  <script>
+    const music = document.getElementById("bg-music");
+    const btn = document.getElementById("music-btn");
+    let playing = false;
+
+    btn.addEventListener("click", () => {
+      if (!playing) {
+        music.play();
+        btn.textContent = "🔈 Música: ON";
+        playing = true;
+      } else {
+        music.pause();
+        btn.textContent = "🔇 Música: OFF";
+        playing = false;
+      }
+    });
+
+    // Intenta reproducir automáticamente si el navegador lo permite
+    window.addEventListener('load', () => {
+      music.volume = 0.3; // volumen más suave
+      music.play().then(() => {
+        btn.textContent = "🔈 Música: ON";
+        playing = true;
+      }).catch(() => {
+        // algunos navegadores bloquean autoplay
+        btn.textContent = "🔇 Música: OFF";
+      });
+    });
+  </script>
+
+
+</body>
+</html>
